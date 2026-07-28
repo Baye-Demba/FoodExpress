@@ -1,0 +1,35 @@
+name: Deploy FoodExpress vers EC2
+
+# Se declenche a chaque push sur la branche main
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}   # permet aussi un declenchement manuel depuis GitHub
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Copier les fichiers vers EC2 (rsync via SSH)
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "./"
+          target: "/var/www/html/FoodExpress"
+          overwrite: true
+          rm: false
+
+      - name: Recharger Apache et fixer les permissions
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            sudo chown -R apache:apache /var/www/html/FoodExpress || sudo chown -R www-data:www-data /var/www/html/FoodExpress
+            sudo systemctl restart httpd || sudo systemctl restart apache2

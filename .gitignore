@@ -1,0 +1,14 @@
+# Environnement / secrets
+.env
+.env.local
+
+# Systeme
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Dependances (si ajoutees plus tard)
+vendor/
+node_modules/
