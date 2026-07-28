@@ -11,6 +11,18 @@ try {
     $restaurants = [];
 }
 
+// Recupere quelques plats populaires (tous restaurants confondus) pour l'accueil
+try {
+    $stmtP = getConnexion()->query(
+        'SELECT m.*, r.nom AS restaurant_nom FROM menus m
+         JOIN restaurants r ON r.id = m.restaurant_id
+         ORDER BY m.id ASC LIMIT 6'
+    );
+    $platsPopulaires = $stmtP->fetchAll();
+} catch (Exception $e) {
+    $platsPopulaires = [];
+}
+
 include __DIR__ . '/../includes/header.php';
 ?>
 
@@ -102,39 +114,34 @@ include __DIR__ . '/../includes/header.php';
 
 <section class="section">
   <div class="container">
-    <div class="cloud-dashboard">
-      <div class="section-header" style="margin-bottom:0;">
-        <span class="eyebrow" style="color:var(--color-primary);">Coulisses techniques</span>
-        <h2 style="color:#fff;">Tableau de bord Cloud</h2>
-        <p style="color:var(--color-gray-300);">Infrastructure AWS Free Tier - vue purement informative.</p>
-      </div>
-      <div class="cloud-dashboard-grid">
-        <div class="cloud-stat">
-          <i class="fa-solid fa-server"></i>
-          <div class="label">EC2</div>
-          <div class="value"><span class="status-dot"></span>Running</div>
+    <div class="section-header">
+      <span class="eyebrow">A ne pas manquer</span>
+      <h2>Plats populaires</h2>
+      <p>Un apercu direct des plats les plus commandes, tous restaurants confondus.</p>
+    </div>
+
+    <div class="menu-grid">
+      <?php if (empty($platsPopulaires)): ?>
+        <p style="color:var(--color-gray-600);">Aucun plat disponible pour le moment.</p>
+      <?php else: foreach ($platsPopulaires as $p): ?>
+        <div class="menu-item">
+          <div class="thumb"><img src="/<?= htmlspecialchars($p['image']) ?>" alt="<?= htmlspecialchars($p['nom']) ?>"></div>
+          <div class="info">
+            <h4><?= htmlspecialchars($p['nom']) ?></h4>
+            <p><?= htmlspecialchars($p['description']) ?></p>
+            <div class="row">
+              <span class="price"><?= number_format($p['prix'], 0, ',', ' ') ?> FCFA</span>
+              <form method="post" action="/pages/panier.php">
+                <input type="hidden" name="action" value="add">
+                <input type="hidden" name="menu_id" value="<?= (int)$p['id'] ?>">
+                <button type="submit" class="btn btn-primary btn-sm">
+                  <i class="fa-solid fa-cart-plus"></i> Ajouter
+                </button>
+              </form>
+            </div>
+          </div>
         </div>
-        <div class="cloud-stat">
-          <i class="fa-solid fa-database"></i>
-          <div class="label">RDS</div>
-          <div class="value"><span class="status-dot"></span>Connected</div>
-        </div>
-        <div class="cloud-stat">
-          <i class="fa-solid fa-layer-group"></i>
-          <div class="label">Architecture</div>
-          <div class="value">Free Tier</div>
-        </div>
-        <div class="cloud-stat">
-          <i class="fa-solid fa-bolt"></i>
-          <div class="label">Automatisation</div>
-          <div class="value">Lambda + EventBridge</div>
-        </div>
-        <div class="cloud-stat">
-          <i class="fa-solid fa-chart-line"></i>
-          <div class="label">Statut</div>
-          <div class="value">Optimise FinOps</div>
-        </div>
-      </div>
+      <?php endforeach; endif; ?>
     </div>
   </div>
 </section>

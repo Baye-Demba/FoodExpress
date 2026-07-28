@@ -58,21 +58,26 @@ CREATE TABLE commandes (
 ) ENGINE=InnoDB;
 
 -- ============================================================
--- Donnees d'exemple : restaurant unique
+-- Donnees d'exemple : restaurants
 -- ============================================================
 INSERT INTO restaurants (nom, categorie, image, note, temps_livraison) VALUES
-('FoodExpress', 'Cuisine Senegalaise & Street Food', 'assets/images/menu-poulet-braise.jpg', 4.9, '20-30 min');
+('PBG Food', 'Fast Food & International', 'assets/images/menu-burger-classic.jpg', 4.6, '15-25 min'),
+('La Table de Yayou Naby', 'Cuisine Senegalaise Traditionnelle', 'assets/images/menu-thieb.jpg', 4.9, '25-35 min'),
+('Chez Aicha', 'Grillades & Boissons', 'assets/images/menu-poulet-braise.jpg', 4.7, '20-30 min');
 
 -- ============================================================
--- Donnees d'exemple : menus (tous rattaches au restaurant id=1)
+-- Donnees d'exemple : menus
+-- restaurant_id 1 = PBG Food (fast food / international)
+-- restaurant_id 2 = La Table de Yayou Naby (cuisine senegalaise traditionnelle)
+-- restaurant_id 3 = Chez Aicha (grillades & boissons)
 -- ============================================================
 INSERT INTO menus (restaurant_id, nom, description, prix, image) VALUES
-(1, 'Mbaxal Saloum', 'Riz brise, poisson sec, gombo, legumes, sauce traditionnelle du Saloum', 3500, 'assets/images/mbaxal-saloum.jpg'),
-(1, 'Thieboudienne', 'Riz au poisson, legumes, sauce tomate', 3500, 'assets/images/menu-thieb.jpg'),
-(1, 'Yassa Poulet', 'Poulet marine oignons citron, riz blanc', 3000, 'assets/images/menu-yassa.jpg'),
-(1, 'Poulet Braise', 'Demi-poulet braise, sauce pimentee, frites', 4000, 'assets/images/menu-poulet-braise.jpg'),
-(1, 'Tacos Poulet', 'Tacos poulet grille, sauce fromagere, crudites', 3000, 'assets/images/menu-tacos.jpg'),
 (1, 'Burger Classic', 'Steak hache, cheddar, salade, tomate, sauce maison', 3500, 'assets/images/menu-burger-classic.jpg'),
 (1, 'Pizza Royale', 'Jambon, champignons, mozzarella, olives', 5000, 'assets/images/menu-pizza-royale.jpg'),
+(1, 'Tacos Poulet', 'Tacos poulet grille, sauce fromagere, crudites', 3000, 'assets/images/menu-tacos.jpg'),
 (1, 'Ramen', 'Bouillon miso, nouilles fraiches, oeuf mollet, poulet grille', 4500, 'assets/images/menu-ramen.jpg'),
-(1, 'Jus de Bissap', 'Jus artisanal a l\'hibiscus, sans sucre ajoute', 1000, 'assets/images/menu-bissap.jpg');
+(2, 'Mbaxal Saloum', 'Riz brise, poisson sec, gombo, legumes, sauce traditionnelle du Saloum', 3500, 'assets/images/mbaxal-saloum.jpg'),
+(2, 'Thieboudienne', 'Riz au poisson, legumes, sauce tomate', 3500, 'assets/images/menu-thieb.jpg'),
+(2, 'Yassa Poulet', 'Poulet marine oignons citron, riz blanc', 3000, 'assets/images/menu-yassa.jpg'),
+(3, 'Poulet Braise', 'Demi-poulet braise, sauce pimentee, frites', 4000, 'assets/images/menu-poulet-braise.jpg'),
+(3, 'Jus de Bissap', 'Jus artisanal a l\'hibiscus, sans sucre ajoute', 1000, 'assets/images/menu-bissap.jpg');
